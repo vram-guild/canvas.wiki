@@ -38,7 +38,7 @@
 * More aggressive chunk culling algorithm
 * LOD chunk geometry for distant chunks - avoid drawing quads that could not possibly be visible within "near future" - will work somewhat similarly to translucent chunks currently do - except sort will be for filtering vs perspective correction. Likely will be disabled in spectator mode.
 * Other targeted optimizations based on profiling and field reports
-* Unlikely: memory-mapped buffers for off-thread chunk loading on supporting hardware
+* Unlikely: memory-mapped buffers for off-thread chunk uploads on supporting hardware
 
 ## v1.0 First Production Release 
 * Fast, per-frame dynamic models for animation and other scenarios that currently require a BlockEntityRenderer
