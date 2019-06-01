@@ -25,7 +25,8 @@
 * Dynamic 1st person lighting from held items
 * Depth pre-pass in shader - may give some FPS benefit but main use is light culling.
 * Per-chunk simplified occlusion mesh for skylight shadows (below)
-* Skylight shadows with directional diffuse shadows
+* Skylight shadows
+* Directional diffuse shading for skylight based on vertex normals
 * Completion of Item Rendering
 * Maybe: Improved ambient occlusion (Likely to slip past v1.0, will be complicated.)
 * Maybe: Bloom
