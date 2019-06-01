@@ -40,7 +40,13 @@
 * Unlikely: memory-mapped buffers for off-thread chunk loading on supporting hardware
 
 ## v1.0 First Production Release 
-Will be focused on bug fixes and performance stability
+* Fast, per-frame dynamic models for animation and other scenarios that currently require a BlockEntityRenderer
+* Will otherwise be focused on bug fixes and performance stability
 
 ## v2.0
 Features not listed above (and some of the features listed above) will likely be deferred to V2, which will probably target MC 1.15. In particular, entity- and particle-related features are unlikely to be pursued before Mojang shows us what is happening with Blaze3D. 
+
+Possible V2.0 features include:
+* Decal materials
+* Text Rendering (no Block Entity Renderer required)
+* Physically-based rendering
