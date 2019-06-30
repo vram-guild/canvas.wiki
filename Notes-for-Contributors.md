@@ -65,7 +65,7 @@ Also highly variable and situational. For an introduction to the concerns, see [
 
 #### Favor Static Invocation
 
-Essentially a technique for avoiding indirection.  Use minimal scoping (private when possible), `final` members, and concrete types or single-implementation interfaces.  Calling `static` methods also works if the parameters re reasonable.
+Use minimal scoping (private when possible), `final` members, and concrete types. For API implementations, keep interface type hierarchies clean and avoid multiple implementations.  Obviously `static` methods can help here but work best when the parameters are primitive types.
 
 #### Favor Lock-Free Approaches to Concurrency
 
