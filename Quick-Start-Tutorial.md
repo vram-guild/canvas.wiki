@@ -10,9 +10,16 @@ In the `shaderpack` folder, use a text editor to create a filed named `pack.mcme
 ```json
 {
   "pack": {
-    "pack_format": 4,
+    "pack_format": 5,
     "description": "Canvas shader tutorial pack"
   }
 }
 ```
 
+Within the `shaderpack` folder create the following subfolders:
+```
+assets/minecraft/shaders/material
+assets/minecraft/materialmaps/block
+```
+
+Start Minecraft and confirm `shaderpack` is now in the list of available resource packs and then load it.  Because it is empty, loading it will not have any effect.
