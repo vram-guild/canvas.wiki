@@ -36,9 +36,7 @@ I don't have many rules, but here they are.
 
 5. If you know you'll be working on a big feature for an extended time, try to create isolation from the rest of the codebase via interfaces, possibly with some reorganization.  Preliminary refactoring to prepare for such efforts is absolutely OK. 
 
-6. Spaces not tabs - and that's one debate I'm not interesting in having.  Code and build need to be compatible with both Eclipse and Idea.
-
-7. Use `assert` where units tests aren't viable (they usually aren't) and run your JVM in dev with the -ea parameter.  This is mainly useful for catching race conditions and as a safety net when reasoning about complex state that is concurrently maintained.
+6. Use `assert` where units tests aren't viable (they usually aren't) and run your JVM in dev with the -ea parameter.  This is mainly useful for catching race conditions and as a safety net when reasoning about complex state that is concurrently maintained.
 
 ### Performance Recommendations
 
