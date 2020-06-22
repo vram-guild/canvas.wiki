@@ -1,5 +1,5 @@
 ## Overview
-This tutorial will walk you through writing a shader that makes stone (or some other block you choose) have an animated disco glow! It won't teach you GLSL or much about the details, but you'll get a rough idea of what is involved and where to start.  Here's what it will look like when we are done:
+This tutorial will walk you through writing a shader that makes stone have an animated disco glow! It won't teach you GLSL or much about the details, but you'll get a rough idea of what is involved and where to start.  Here's what it will look like when we are done:
 
 [![End Result](http://img.youtube.com/vi/wEDg6cc-XHk/0.jpg)](http://www.youtube.com/watch?v=wEDg6cc-XHk "Canvas Tutorial End Result")
 
