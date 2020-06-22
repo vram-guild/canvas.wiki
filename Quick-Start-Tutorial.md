@@ -111,3 +111,25 @@ Create **`tutorial.json`** with the text below and place it in `assets/minecraft
 ```
 
 > **NOTE:** The extensions for adding shaders to render materials and the JSON loader for render are actually part of [FREX](https://github.com/grondag/frex). But, Canvas always includes FREX, so you don't need to worry about that.
+
+## MaterialMap
+
+Now that Canvas has a material containing our shaders, we have to let it know what blocks to use it with. There are several ways to do this, but for this tutorial we're going to create a *Material Map.*
+
+A material maps does what it sounds like: maps specific materials to blocks or items or even to specific textures on a them. Stone only has one texture so the material map for this tutorial is very simple.
+
+The name and location of the material map file must match that of the block or item it handles, similar to the way blockstate model files are named and located. 
+
+Create **`stone.json`** with the text below and place it in `assets/minecraft/materialmaps/block`:
+
+```json
+{
+	"defaultMaterial": "minecraft:tutorial"
+}
+```
+
+## Conclusion
+
+That's it! Start up Minecraft and if everything was done correctly your stone blocks should look like those int the video at the top of the page. 
+
+For more information on creating shaders with Canvas, return to the [home page](https://github.com/grondag/canvas/wiki).  
