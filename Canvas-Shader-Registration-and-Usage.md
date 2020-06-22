@@ -33,8 +33,8 @@ There are several ways to apply a material to a block or item model.
 
 2) Transform an existing model using a [`QuadTransform`](https://github.com/FabricMC/fabric/blob/b93343929290e74133568dc51f2fe4eeb1ff1938/fabric-renderer-api-v1/src/main/java/net/fabricmc/fabric/api/renderer/v1/render/RenderContext.java#L85).  However, this typically requires a `FabricBakedModel` that encapsulates the transformed model. This method also requires Java code.
 
-3) Use FREX material maps as described in the tutorial. These maps are quite flexible and good for handling vanilla models. They can handle per-sprite associations but cannot change the model otherwise. See the Canvas asset tree for examples.
+3) Use [FREX](https://github.com/grondag/frex) material maps as described in the tutorial. These maps are quite flexible and good for handling vanilla models. They can handle per-sprite associations but cannot change the model otherwise. See the Canvas asset tree for [examples](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/minecraft/materialmaps/block).
 
-4) Use JMX to create new JSON models that reference registered materials.
+4) Use [JMX](https://github.com/grondag/json-model-extensions) to [create JSON models](https://github.com/grondag/json-model-extensions/wiki) that reference registered materials.
 
-5) Use Exotic Matter to reference registered materials. (Generally XM models are created with Java code so this is only attractive if you are already planning to use XM.)     
+5) Use [Exotic Matter](https://github.com/grondag/exotic-matter-2) to reference registered materials. (Generally XM models are created with Java code so this is only attractive if you are already planning to use XM.)     
