@@ -1,5 +1,8 @@
 ## Overview
-This tutorial will walk you through writing a shader that makes stone (or some other block you choose) have an animated bluish glow! It won't teach you GLSL or much about the details, but you'll get a rough idea of what is involved and where to start.
+This tutorial will walk you through writing a shader that makes stone (or some other block you choose) have an animated disco glow! It won't teach you GLSL or much about the details, but you'll get a rough idea of what is involved and where to start.  Here's what it will look like when we are done:
+
+[![End Result](http://img.youtube.com/vi/wEDg6cc-XHk/0.jpg)](http://www.youtube.com/watch?v=wEDg6cc-XHk "Canvas Tutorial End Result")
+
 
 ## Setting up
 For this tutorial, you'll be using a resource pack.  There are other ways to associate shaders with blocks, but this way requires no Java development.
