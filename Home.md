@@ -14,7 +14,7 @@ Canvas is unfinished and so is this documentation.  However, some basic informat
 * [Shader Toy](https://www.shadertoy.com) is a good place to find and try ideas.
 * [The Book of Shaders](https://thebookofshaders.com) is a good place to start if you are new to shaders and want to understand how they work.
 
-If none of that help, try visiting the [discord for Grondag's mods](https://discord.gg/7NaqR2e).
+If none of that helps, try visiting the [discord for Grondag's mods](https://discord.gg/7NaqR2e).
 
 
 
