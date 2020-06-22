@@ -1,7 +1,7 @@
-### Overview
+## Overview
 This tutorial will walk you through writing a shader that makes stone (or some other block you choose) have an animated bluish glow! It won't teach you GLSL or much about the details, but you'll get a rough idea of what is involved and where to start.
 
-### Setting up
+## Setting up
 For this tutorial, you'll be using a resource pack.  There are other ways to associate shaders with blocks, but this way requires no Java development.
 
 You'll need Minecraft instance that includes Fabric Loader, Fabric API and Canvas 1.0 or later. In the folder where Minecraft runs, open the `resourcepacks` folder and create a new sub folder named `shaderpack`.  (It can be any name, we're just using that name for the tutorial.)
@@ -25,11 +25,11 @@ assets/minecraft/materialmaps/block
 
 Start Minecraft and confirm `shaderpack` is now in the list of available resource packs and then load it.  Because it is empty, loading it will not have any effect.
 
-### Creating Shaders
+## Creating Shaders
 
 For this effect, we need a vertex shader and a fragment shader.
 
-#### Vertex Shader
+### Vertex Shader
 The vertex shader collects information from incoming quad vertices and makes it available to the fragment shader, usually via "varying" variables. (Yes, I know, all variables *are* varying, aren't they? It's just how OpenGL names things. You get used to it.)
 
 Create **`tutorial.vert`** with the code below and place it in `assets/minecraft/shaders/material`:
@@ -48,7 +48,7 @@ void cv_startVertex(inout cv_VertexData data) {
 }
 ```
 
-#### Fragment Shader
+### Fragment Shader
 The fragment shader modifies individual pixels or sub pixels (the "fragments") before they are drawn to the screen. This is where we will do most of the work for this effect. 
 
 Create **`tutorial.frag`** with the code below and place it in `assets/minecraft/shaders/material`:
@@ -87,3 +87,24 @@ void cv_startFragment(inout cv_FragmentData fragData) {
 	}
 }
 ```
+
+## Material
+
+Now that you have shaders, you need to let Canvas know about them so they can be applied to models. This is done by creating a `RenderMaterial` or usually just "material" that describes how a quad should be rendered.  The Fabric Rendering API includes materials already, but Canvas lets you add shaders to them.
+
+We're going to name our material `minecraft:tutorial` for simplicity. For your own materials you should use a different name (typically the name of your mod) instead of `minecraft' so that your materials don't have name conflicts with others.
+
+Create **`tutorial.json`** with the text below and place it in `assets/minecraft/materials`:
+
+```json
+{
+	"layers": [
+		{
+			"vertexSource": "minecraft:shaders/material/tutorial.vert",
+			"fragmentSource": "minecraft:shaders/material/tutorial.frag"
+		}
+	]
+}
+```
+
+> **NOTE:** The extensions for adding shaders to render materials and the JSON loader for render is actually part of [FREX](https://github.com/grondag/frex). But, Canvas always includes FREX, so you don't need to worry about that.
