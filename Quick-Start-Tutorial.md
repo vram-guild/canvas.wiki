@@ -90,9 +90,9 @@ void cv_startFragment(inout cv_FragmentData fragData) {
 
 ## Material
 
-Now that you have shaders, you need to let Canvas know about them so they can be applied to models. This is done by creating a `RenderMaterial` or usually just "material" that describes how a quad should be rendered.  The Fabric Rendering API includes materials already, but Canvas lets you add shaders to them.
+Now that we have shaders, we need to let Canvas know about them so they can be applied to models. This is done by creating a `RenderMaterial` (usually just called "materials") to describe how a quad should be rendered.  The Fabric Rendering API includes materials already, but Canvas lets you add shaders to them.
 
-We're going to name our material `minecraft:tutorial` for simplicity. For your own materials you should use a different name (typically the name of your mod) instead of `minecraft' so that your materials don't have name conflicts with others.
+We're going to name our material `minecraft:tutorial` for simplicity. For your own materials you should use a different name (typically the name of your mod) instead of `minecraft` so that your materials don't have name conflicts with others.
 
 Create **`tutorial.json`** with the text below and place it in `assets/minecraft/materials`:
 
@@ -107,4 +107,4 @@ Create **`tutorial.json`** with the text below and place it in `assets/minecraft
 }
 ```
 
-> **NOTE:** The extensions for adding shaders to render materials and the JSON loader for render is actually part of [FREX](https://github.com/grondag/frex). But, Canvas always includes FREX, so you don't need to worry about that.
+> **NOTE:** The extensions for adding shaders to render materials and the JSON loader for render are actually part of [FREX](https://github.com/grondag/frex). But, Canvas always includes FREX, so you don't need to worry about that.
