@@ -132,6 +132,6 @@ Create **`stone.json`** with the text below and place it in `assets/minecraft/ma
 
 That's it! Start up Minecraft and if everything was done correctly your stone blocks should look like those int the video at the top of the page. 
 
-If things aren't working, compare your files with those located here:
+If things aren't working, compare your files with those located [here](https://github.com/grondag/canvas/tree/one/shaderpack).
 
 For more information on creating shaders with Canvas, return to the [home page](https://github.com/grondag/canvas/wiki).  
