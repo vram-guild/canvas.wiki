@@ -41,6 +41,7 @@ Create **`tutorial.vert`** with the code below and place it in `assets/minecraft
 // sends noise coordinates from the vertex shader
 varying vec2 v_noise_uv;
 
+// The name of this method is special - Canvas will call it for each vertex associated with your shader 
 void cv_startVertex(inout cv_VertexData data) {
 	// 2D noise coordinates are derived from world geometry using a Canvas library function
 	v_noise_uv = cv_faceUv(data.vertex.xyz, data.normal);
@@ -60,6 +61,7 @@ Create **`tutorial.frag`** with the code below and place it in `assets/minecraft
 // holds our noise coordinates from the vertex shader
 varying vec2 v_noise_uv;
 
+// The name of this method is special - Canvas will call it for each fragment associated with your shader 
 void cv_startFragment(inout cv_FragmentData fragData) {
 	// modify appearance where stone texture is lighter in color
 	if (cv_luminance(fragData.spriteColor.rgb) > 0.5) {
