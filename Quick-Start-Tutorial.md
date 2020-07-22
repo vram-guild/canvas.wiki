@@ -38,16 +38,16 @@ The vertex shader collects information from incoming quad vertices and makes it 
 Create **`tutorial.vert`** with the code below and place it in `assets/minecraft/shaders/material`:
 
 ```glsl
-#include canvas:shaders/api/vertex.glsl
-#include canvas:shaders/lib/face.glsl
+#include frex:shaders/api/vertex.glsl
+#include frex:shaders/lib/face.glsl
 
 // sends noise coordinates from the vertex shader
 varying vec2 v_noise_uv;
 
 // The name of this method is special - Canvas will call it for each vertex associated with your shader 
-void cv_startVertex(inout cv_VertexData data) {
-	// 2D noise coordinates are derived from world geometry using a Canvas library function
-	v_noise_uv = cv_faceUv(data.vertex.xyz, data.normal);
+void frx_startVertex(inout frx_VertexData data) {
+	// 2D noise coordinates are derived from world geometry using a library function
+	v_noise_uv = frx_faceUv(data.vertex.xyz, data.normal);
 }
 ```
 
@@ -57,19 +57,19 @@ The fragment shader modifies individual pixels or sub pixels (the "fragments") b
 Create **`tutorial.frag`** with the code below and place it in `assets/minecraft/shaders/material`:
 
 ```glsl
-#include canvas:shaders/api/fragment.glsl
-#include canvas:shaders/lib/math.glsl
-#include canvas:shaders/api/world.glsl
+#include frex:shaders/api/fragment.glsl
+#include frex:shaders/lib/math.glsl
+#include frex:shaders/api/world.glsl
 
 // holds our noise coordinates from the vertex shader
 varying vec2 v_noise_uv;
 
 // The name of this method is special - Canvas will call it for each fragment associated with your shader 
-void cv_startFragment(inout cv_FragmentData fragData) {
+void frx_startFragment(inout frx_FragmentData fragData) {
 	// modify appearance where stone texture is lighter in color
-	if (cv_luminance(fragData.spriteColor.rgb) > 0.5) {
+	if (frx_luminance(fragData.spriteColor.rgb) > 0.5) {
 		// get a time value we can use for animation
-		float time = cv_renderSeconds();
+		float time = frx_renderSeconds();
 
 		// use an animated noise function to mix a pastel blue/red color
 		float color_weight = cv_noise2dt(v_noise_uv * 2.0, time);
@@ -78,7 +78,7 @@ void cv_startFragment(inout cv_FragmentData fragData) {
 		vec4 highlight = mix(vec4(1.0, 0.7, 1.0, 1.0), vec4(0.7, 1.0, 1.0, 1.0), color_weight);
 
 		// call animated noise function with noise coordinates scaled and shifted
-		float blend_weight = cv_noise2dt(v_noise_uv * 4.0 - 16.0, time * 2.0);
+		float blend_weight = frx_noise2dt(v_noise_uv * 4.0 - 16.0, time * 2.0);
 
 		// mix with the stone texture colors
 		fragData.spriteColor = mix(fragData.spriteColor, highlight, blend_weight);
