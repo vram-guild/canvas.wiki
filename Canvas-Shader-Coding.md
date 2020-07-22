@@ -20,9 +20,9 @@ The data structures and their usage within these methods are defined here:
 * [Fragment Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/canvas/shaders/api/fragment.glsl)
 
 ## Canvas API 
-Canvas includes several libraries that enable interaction with the world or player from within shaders. These are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/canvas/shaders/api) and include comments explaining usage.
+Canvas includes several libraries that enable interaction with the world or player from within shaders. These are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/frex/shaders/api) and include comments explaining usage.
 
-Canvas also include some general library routines that have no dependency on game state. Those are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/canvas/shaders/lib).
+Canvas also include some general library routines that have no dependency on game state. Those are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/frex/shaders/lib).
 
 Most public Canvas methods and declarations begin with a `cv_` or `CV_` prefix to distinguish them and prevent name conflicts with mods or OpenGl itself.
 
