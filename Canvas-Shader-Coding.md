@@ -1,4 +1,4 @@
-To ensure maximum compatibility for multiple mods accessing the shader pipeline, Canvas provides a defined API and requires some conventions to be followed.
+To ensure maximum compatibility for multiple mods accessing the shader pipeline, Canvas implements an API (defined by [FREX](https://github.com/grondag/frex)) and requires some conventions to be followed.
 
 ## Mod Shaders
 Mod authors can create vertex shaders, fragment shaders or both.  When only one is present, an appropriate "default" shader is used.
@@ -7,11 +7,11 @@ Mod shaders do not contain a `main` method, and should not include attribute or 
 
 Instead, mod shaders implement one or more of the following methods:
 ```glsl
-void cv_startFragment(inout cv_FragmentData fragData)
+void frx_startFragment(inout frx_FragmentData fragData)
 
-void cv_startVertex(inout cv_VertexData data)
+void frx_startVertex(inout frx_VertexData data)
 
-void cv_endVertex(inout cv_VertexData data)
+void frx_endVertex(inout frx_VertexData data)
 
 ```
 
@@ -19,12 +19,12 @@ The data structures and their usage within these methods are defined here:
 * [Vertex Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/frex/shaders/api/vertex.glsl)
 * [Fragment Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/frex/shaders/api/fragment.glsl)
 
-## Canvas API 
-Canvas includes several libraries that enable interaction with the world or player from within shaders. These are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/frex/shaders/api) and include comments explaining usage.
+## FREX Shader API and Library 
+Canvas bundles several libraries that enable interaction with the world or player from within shaders. These are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/frex/shaders/api) and include comments explaining usage.
 
 Canvas also include some general library routines that have no dependency on game state. Those are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/frex/shaders/lib).
 
-Most public Canvas methods and declarations begin with a `cv_` or `CV_` prefix to distinguish them and prevent name conflicts with mods or OpenGl itself.
+Most GLSL public methods and declarations begin with a `frx_` or `FRX_` prefix to distinguish them and prevent name conflicts with mods or OpenGl itself.
 
 ## Including Libraries
 Canvas includes a crude preprocessor that can include shader sources files via an `#include` directive. It supports nesting and arbitrary namespaces paths. See canvas source files for examples of usage.
