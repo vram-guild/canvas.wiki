@@ -16,8 +16,8 @@ void cv_endVertex(inout cv_VertexData data)
 ```
 
 The data structures and their usage within these methods are defined here:
-* [Vertex Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/canvas/shaders/api/vertex.glsl)
-* [Fragment Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/canvas/shaders/api/fragment.glsl)
+* [Vertex Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/frex/shaders/api/vertex.glsl)
+* [Fragment Structure](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/frex/shaders/api/fragment.glsl)
 
 ## Canvas API 
 Canvas includes several libraries that enable interaction with the world or player from within shaders. These are located [here](https://github.com/grondag/canvas/tree/one/src/main/resources/assets/frex/shaders/api) and include comments explaining usage.
