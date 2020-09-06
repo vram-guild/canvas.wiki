@@ -14,7 +14,7 @@ The flip side of #1 is that I'm relatively flexible. If something bothers you an
 
 #### 3) I value useful debate.
 
-I will frequently stop and re-evaluate the problem space and alternative approaches, including some that may seem ridiculous or impractical at the outset.  I appreciate contrary and radical points of view when they lead to better idea and outcomes.  For me, this is never personal. I keep it respectful and avoid making personal attacks. I expect that will also.  If you find it difficult to maintain that sort of detachment, then this may not be the project for you.  
+I will frequently stop and re-evaluate the problem space and alternative approaches, including some that may seem ridiculous or impractical at the outset.  I appreciate contrary and radical points of view when they lead to better idea and outcomes.  For me, this is never personal. I keep it respectful and avoid making personal attacks. I expect that you will also.  If you find it difficult to maintain that sort of detachment, then this may not be the project for you.  
 
 #### 4) I am impatient to make things.
 
