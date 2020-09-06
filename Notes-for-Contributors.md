@@ -38,6 +38,22 @@ I don't have many rules, but here they are.
 
 6. Use `assert` where units tests aren't viable (they usually aren't) and run your JVM in dev with the -ea parameter.  This is mainly useful for catching race conditions and as a safety net when reasoning about complex state that is concurrently maintained.
 
+### Compatibility Standards
+Canvas and the default shaders that come with it will make every reasonable effort to be compatible with machines that run Minecraft, on all operating systems supported by Mojang.
+
+This means Canvas has to be able to run under OpenGL 2.1 with GLSL version 120.  Specs for those versions are available here:
+- [OpenGL 2.1](https://www.khronos.org/registry/OpenGL/specs/gl/glspec21.pdf)
+- [GLSL 120](https://www.khronos.org/registry/OpenGL/specs/gl/GLSLangSpec.1.20.pdf)
+
+Unfortunately, because Mac OS is a supported operating system and does not support core elements in the compatibility profile, Canvas must be able to run without newer OpenGL feature available on other platforms, unless an extension is reliably available.
+
+For shaders this means:
+* We declare version #120 in the header. The [default header](https://github.com/grondag/canvas/blob/one/src/main/resources/assets/canvas/shaders/internal/header.glsl) include normally does this.
+* At time of writing, `GL_EXT_gpu_shader4` is the only GLSL extension that seems to be reliably available.  It also is included in the default header.
+* GLSL functions that are available in more recent versions and frequently needed can (and generally should) be exposed by a library method that uses conditional compilation to act as an alias when the target function is available and a GLSL implementation when not.  
+  * These shim functions generally can and should be placed in the FREX namespace instead of Canvas.
+  * If circumstances make it unreliable or problematic to use the target GLSL function name, an `frx_...` function is appropriate.
+
 ### Performance Recommendations
 
 Performance is always a constraint in rendering code.  The following practices are recommended:
