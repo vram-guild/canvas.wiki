@@ -72,7 +72,7 @@ void frx_startFragment(inout frx_FragmentData fragData) {
 		float time = frx_renderSeconds();
 
 		// use an animated noise function to mix a pastel blue/red color
-		float color_weight = cv_noise2dt(v_noise_uv * 2.0, time);
+		float color_weight = frx_noise2dt(v_noise_uv * 2.0, time);
 
 		// mix 'em up!
 		vec4 highlight = mix(vec4(1.0, 0.7, 1.0, 1.0), vec4(0.7, 1.0, 1.0, 1.0), color_weight);
