@@ -185,7 +185,7 @@ The following properties are supported:
   - Framebuffer attachment object within the `colorAttachments` array
   - Individual framebuffer attachment properties
 - Pass properties 
-  - Samplers within the `samplers` array
+  - Sampler images within the `samplerImages` array
 - Sky properties
 - Sky shadow properties
 
