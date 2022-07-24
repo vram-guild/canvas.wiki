@@ -194,6 +194,7 @@ The following properties are NOT supported:
 
 - Option properties
 - Dynamic properties within dynamic properties
+- Values within `include` arrays
 
 ## Backwards compatibility
 
