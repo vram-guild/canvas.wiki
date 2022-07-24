@@ -193,3 +193,7 @@ The following properties are NOT supported:
 
 - Option properties
 - Dynamic properties within dynamic properties
+
+## Backwards compatibility
+
+**Older version of Canvas before dynamic properties can't understand pipelines that use dynamic properties.** For pipeline developers: please inform the users of your pipeline to use the correct version of Canvas.
