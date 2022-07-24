@@ -131,8 +131,9 @@ The following **property** types are supported:
 - Float
 - Boolean
 - String types:
-  - Named dependency (framebuffers, images, and so on)
-  - Sampler (images and texture locations)
+  - Named reference (framebuffers, images, programs, and so on)
+  - Sampler images (images and texture locations)
+  - Samplers
   - GL Enums
 
 #### Special types:
