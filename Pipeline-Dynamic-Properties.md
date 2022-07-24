@@ -124,9 +124,10 @@ Note that defining a `default` in either cases is optional, but it's recommended
 
 ## Supported types
 
-The following **property** types are supported:
+#### The following property types are supported:
 
-#### Primitives:
+Primitives:
+
 - Int
 - Float
 - Boolean
@@ -136,10 +137,11 @@ The following **property** types are supported:
   - Sampler uniform names
   - GL Enums
 
-#### Special types:
+Special types:
+
 - Framebuffer attachment objects
 
-The following **option** types are supported for single source and option map:
+#### The following option types are supported:
 
 - Int
 - Float
