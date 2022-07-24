@@ -2,7 +2,7 @@
 
 Since https://github.com/vram-guild/canvas/pull/389, pipeline configuration can now have dynamic properties that are based on user configuration!
 
-## What is it
+## What it is
 
 Dynamic properties are values that are resolved when compiling the pipeline, based on user configuration. Dynamic properties can be applied to any part of the pipeline configuration of certain types, in particular: `Integer`s, `Float`s, `Boolean`s, `Strings` (names, resource locations, and GL enums), as well as framebuffer attachments.
 
