@@ -10,7 +10,7 @@ Dynamic properties are values that are resolved when compiling the pipeline, bas
 
 Replace a constant value with a dynamic property object. There are two types of dynamic property objects: single option source and option map. Take a look at the following example.
 
-**Example A**
+#### Example A: Single option source
 
 ```json5
 sky: {
@@ -28,7 +28,7 @@ sky: {
 },
 ```
 
-**Example B**
+#### Example B: Option map
 
 In a more advanced example, option map can be used to switch between different samplers. The following is possible:
 
