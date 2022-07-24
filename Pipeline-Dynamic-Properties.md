@@ -46,10 +46,10 @@ fabulous: {
 					// default choice
 					default: "minecraft:textures/environment/moon_phases.png",
 					optionMap: {
-						// mapping a boolean option
-						vanilla_moon: [
-							// when `vanilla_moon` is `false` the following texture is used instead
-							{ from: false, to: "example_pipeline:textures/environment/moon_phases.png" }
+						// mapping an enum option `moon_texture` to texture location
+						moon_texture: [
+							{ from: "hd", to: "example_pipeline:textures/environment/moon_phases_hd.png" },
+							{ from: "toon", to: "example_pipeline:textures/environment/moon_phases_toon.png" }
 						]
 					}
 				}
@@ -79,16 +79,58 @@ The following **property** types are supported:
 #### Special types:
 - Framebuffer attachment objects
 
-The following option types are supported for single source and option map:
+The following **option** types are supported for single source and option map:
 
 - Int
 - Float
 - Boolean
 - Enum (value is treated as String)
 
-#### Precaution for string types
+### Precaution for string types
 
-It is recommended to map enum options instead of using it directly. This is because enum types are technically case-sensitive, but they are always presented as ALL CAPS in the GUI and shader result. Therefore using an enum option value directly as a single source dynamic object may result in undefined behavior.
+Despite enum options being treated as String, it is recommended to map their values instead of using them directly. This is because enum types are technically case-sensitive, but they are always presented as ALL CAPS in the GUI and shader result. Therefore using an enum option value directly may result in undefined or inconsistent behavior.
 
 This rule does not apply to GL Enum types as GL Enum are converted to ALL CAPS during lookup.
 
+### Framebuffer attachment object support
+
+Framebuffer attachment objects' properties are typically inseparable. For example, an image with LOD is always tied to its LOD, and an array image is always tied to a specific layer. For this purpose, it is possible to map an option directly into whole framebuffer attachment objects. Take a look at the following example where an array texture is used in place of normal texture when certain option is enabled:
+
+```json5
+{
+	name: "solid",
+	depthAttachment: {image: "vanilla_depth", clearDepth: 1.0},
+	colorAttachments: [
+		{image: "vanilla_color", clearColor: 0x00000000},
+		{
+			default: {image: "gbuffer_solid_light", clearColor: 0x00000000},
+			optionMap: {
+				render_reflection: [
+					{ from: true, to: {image: "gbuffer_lightnormal", layer: 0, clearColor: 0x00000000}}
+				]
+			}
+		}
+	]
+}
+```
+
+## Supported properties
+
+The following properties are supported:
+
+- All top level pipeline configuration properties
+- Draw targets properties
+- Image properties
+- Material program properties
+- Framebuffer properties
+  - Framebuffer attachment object within the `colorAttachments` array
+  - Individual framebuffer attachment properties
+- Pass properties 
+  - Samplers within the `samplers` array
+- Sky properties
+- Sky shadow properties
+
+The following properties are NOT supported:
+
+- Option properties
+- Dynamic properties within dynamic properties
