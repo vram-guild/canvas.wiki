@@ -158,6 +158,8 @@ This rule does not apply to GL Enum types as GL Enum are converted to ALL CAPS d
 
 Framebuffer attachment objects' properties are typically inseparable. For example, an image with LOD is always tied to its LOD, and an array image is always tied to a specific layer. For this purpose, it is possible to map an option directly into whole framebuffer attachment objects. Take a look at the following example where an array texture is used in place of normal texture when certain option is enabled:
 
+**Example C: Selecting framebuffer attachment using a map**
+
 ```json5
 {
 	name: "solid",
