@@ -28,6 +28,8 @@ sky: {
 },
 ```
 
+The name of the option being used for its value is referenced using the `option` field of the dynamic property object. The value of `default` field is used when the referenced option can't be found or when the referenced option has incompatible type.
+
 #### Example B: Option map
 
 In a more advanced example, option map can be used to switch between different samplers. The following is possible:
@@ -59,9 +61,66 @@ fabulous: {
 }
 ```
 
-Dynamic properties object references the names of existing options. Note that the option type must match the property type. Int and float types are compatible with each other, but the rounding behavior is not guaranteed.
+In case of option maps, the value of the referenced option are compared against a map in order to resolve the final value. Multiple options can be used in a single map. If the map couldn't resolve any value, the `default` value is used.
 
-Defining a `default` is optional but recommended. The `default` value is used when the option being referenced has incompatible types (broken pipeline configuration) or when the current value of the option can't be found in an option map. If a default state is reached but no `default` value is defined, the pipeline might fail to compile in the worst case scenario.
+Note that defining a `default` in either cases is optional, but it's recommended to do so as a safety precaution. If a value resolution failed but no `default` value is defined, the pipeline might fail to compile in the worst case scenario.
+
+## Format
+
+### Single option source
+
+```json5
+{
+	default: <default_value>,
+	option: "<option_reference>"
+}
+```
+
+### Option map
+
+```json5
+{
+	default: <default_value>,
+	optionMap: {
+		<option_reference_a>: [
+			{
+				from: <condition_a1>,
+				to: <result_a1>
+			},
+			{
+				from: <condition_a2>,
+				to: <result_a2>
+			},
+			// <...>
+		],
+		<OPTIONAL_option_reference_b>: [
+			{
+				from: <condition_b1>,
+				to: <result_b1>
+			},
+			{
+				from: <condition_b2>,
+				to: <result_b2>
+			},
+			// <...>
+		],
+		<OPTIONAL_option_reference_c>: [
+			{
+				from: <condition_c1>,
+				to: <result_c1>
+			},
+			{
+				from: <condition_c2>,
+				to: <result_c2>
+			},
+			// <...>
+		],
+		// <...>
+	}
+}
+```
+
+**Both single option source and option map can't be used at the same time.** If both are present, the result is undefined.
 
 ## Supported types
 
